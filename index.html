@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dr. Budhelia Clinic · Report reader</title>
+<meta name="description" content="Upload a photo of your medical report, X-ray or MRI film and read a simple explanation in Gujarati, Hindi or English.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap band-in">
+    <!-- To use the real logo, put a file named logo.png in the public folder. It replaces the placeholder mark. -->
+    <img class="logo-img" src="/logo.png" alt="Dr. Budhelia Clinic" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true">
+    <svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Dr. Budhelia Clinic"><circle class="lc" cx="24" cy="24" r="23"/><path class="lp" d="M20.5 11h7v9.5H37v7h-9.5V37h-7v-9.5H11v-7h9.5z"/></svg>
+    <div class="brand">
+      <div class="brand-name">Dr. Budhelia Clinic</div>
+      <div class="brand-sub" data-i="brandSub"></div>
+    </div>
+    <a class="wa-mini" href="https://wa.me/918154963440" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="langlabel">
+    <p class="lang-label" id="langlabel">ભાષા · भाषा · Language</p>
+    <div class="seg" role="group" aria-labelledby="langlabel">
+      <button type="button" id="lang-gu" data-lang="gu" aria-pressed="true">ગુજરાતી</button>
+      <button type="button" id="lang-hi" data-lang="hi" aria-pressed="false">हिन्दी</button>
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </section>
+
+  <section>
+    <h1 data-i="h1"></h1>
+    <p class="lead" data-i="lead"></p>
+  </section>
+
+  <ol class="steps">
+    <li class="step">
+      <span class="n" aria-hidden="true">1</span>
+      <div class="step-body">
+        <h2 data-i="s1t"></h2>
+        <div class="pick">
+          <button type="button" class="btn-alt" id="btn-gal" data-i="gallery"></button>
+        </div>
+        <input type="file" id="in-gal" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="thumbs" id="thumbs"></div>
+        <p class="tip" data-i="tip"></p>
+        <p class="tip" data-i="tipFilm"></p>
+      </div>
+    </li>
+
+    <li class="step">
+      <span class="n" aria-hidden="true">2</span>
+      <div class="step-body">
+        <h2 data-i="s2t"></h2>
+        <p class="price" data-i="priceLine"></p>
+        <p class="paid"><span class="chip c-normal" id="paid" data-i="paidChip" hidden></span></p>
+        <button type="button" class="cta" id="explain"></button>
+        <p class="note" id="note" role="status" aria-live="polite" hidden></p>
+        <p class="paynote" data-i="payMethods"></p>
+        <p class="paynote" data-i="payNote"></p>
+        <p class="paynote" data-i="payBrowser"></p>
+      </div>
+    </li>
+
+    <li class="step" id="step3">
+      <span class="n" aria-hidden="true">3</span>
+      <div class="step-body">
+        <h2 data-i="s3t"></h2>
+        <div id="items">
+          <p class="ph" id="ph" data-i="placeholder"></p>
+          <div id="urgent" class="urgent" hidden></div>
+          <div id="film" class="card film" hidden></div>
+          <div id="sum" class="card sum" hidden></div>
+          <div id="tests-head" class="tests-head" hidden>
+            <h3 data-i="testsH"></h3>
+            <div class="chips" id="chips"></div>
+          </div>
+          <div id="tests"></div>
+          <div id="asks" class="card asks" hidden></div>
+          <div id="reading" class="card reading" hidden>
+            <span class="spin" aria-hidden="true"></span>
+            <p data-i="reading"></p>
+            <button type="button" class="stop" id="stop" data-i="stop"></button>
+          </div>
+        </div>
+        <div class="fine">
+          <p data-i="disclaimer"></p>
+          <p data-i="accuracy"></p>
+          <p data-i="privacy"></p>
+          <p data-i="keepNote"></p>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+  <section class="card contact" aria-labelledby="contact-h">
+    <h2 id="contact-h" data-i="contactT"></h2>
+    <a class="wa" href="https://wa.me/918154963440" target="_blank" rel="noopener" data-i="contactB"></a>
+    <dl class="facts">
+      <div><dt data-i="waL"></dt><dd class="num">8154963440</dd></div>
+      <div><dt data-i="addrL"></dt><dd>P. Sailesh Angadiya office, near Hira Bazar, Dr. Budhelia, Damnagar 365220</dd></div>
+    </dl>
+  </section>
+</main>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
